@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARENA 360° ｜ 環景劇院</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ceremony.css">
+<link rel="preload" as="image" href="standard.png">
+<body>
+<div id="back"><img src="0.webp" alt=""></div><div id="shade"></div>
+<div id="hall"><div id="ring"></div></div>
+<canvas></canvas>
+<header>
+<button id="logo" aria-label="回首頁"><svg viewBox="0 0 52 40" width="49" fill="currentColor"><path fill-rule="evenodd" d="M2 36V12Q22 1 39 4V13L50 17V36ZM6 32h4v-7a2 2 0 0 0-4 0Zm8 0h5v-9a2.5 2.5 0 0 0-5 0Zm9 0h5V22a2.5 2.5 0 0 0-5 0Zm9 0h4V22a2 2 0 0 0-4 0Zm8 0h5v-8a2.5 2.5 0 0 0-5 0ZM6 20l4-2v-3a2 2 0 0 0-4 1Zm8-3 5-1v-4a2.5 2.5 0 0 0-5 1Zm9-2 5-1v-4a2.5 2.5 0 0 0-5 1Zm9-1h4v-4a2 2 0 0 0-4 0Z"/></svg>ARENA <b>360°</b></button>
+<nav><button>精選首頁</button><button>體育賽事</button><button>電影劇院</button><button>古堡出師</button></nav>
+<div class="tools"><button id="startRite" title="從祭天開始連播六幕"><svg viewBox="0 0 24 24"><path d="M4 22V3m0 1c6-5 10 4 16 0v11c-6 4-10-5-16 0"/></svg>一鍵出師</button><button id="sound" title="開啟音效"></button><button id="full" title="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div>
+</header>
+<main>
+<article>
+<div class="tag"><svg width="37" height="27" viewBox="0 0 42 30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 10C-4 12 0 21 18 21m17-11c11 2 7 11-11 11m-9-4 5 4-5 4"/><text x="7" y="13" stroke="none" font-size="13" fill="currentColor">360°</text></svg>沉浸式環景</div>
+<h1>羅馬競技場</h1>
+<div id="english">THE COLOSSEUM</div>
+<p id="copy"></p>
+<div class="actions"><button class="gold" id="enter"><svg width="17" height="18" viewBox="0 0 16 18"><path fill="currentColor" d="M2 1L15 9 2 17Z"/></svg>進入環景</button><button id="media">載入影音</button><button id="edit">編輯祭文</button></div>
+</article>
+<div id="counter"><strong></strong><div id="track"><i></i></div><span></span><button id="pause"></button></div>
+</main>
+<section><div class="row"><h2>精選場景</h2><button id="flagInfo" hidden>古堡大旗</button><button id="prev" aria-label="上一幕">‹</button><button id="next" aria-label="下一幕">›</button></div><div id="rail"></div></section>
+<dialog id="standardInfo" aria-labelledby="flagTitle">
+ <img src="standard.png" alt="古堡神盾黑金龍紋旗">
+ <div class="standardCopy">
+  <div class="signature">古堡神盾　／　包大人命令中心</div>
+  <h2 id="flagTitle">古堡大旗</h2>
+  <div class="creed"><b>古堡十六字宗旨</b><div id="creedText"></div></div>
+  <a href="https://jetbomb2012.github.io/command/about/" target="_blank" rel="noopener noreferrer">查看古堡簡介 ↗</a>
+  <button id="raiseNow">觀看升旗</button>
+ </div>
+ <button id="closeInfo" aria-label="關閉古堡大旗">×</button>
+</dialog>
+<footer><button id="leave">← 返回</button><button id="left">‹</button><span id="scene"></span><button id="right">›</button><button id="run">暫停</button></footer>
+<input type="file" hidden accept="video/*,audio/*"><audio loop></audio>
+<dialog id="editor">
+ <h2>編輯文告</h2>
+ <div class="edictName">古堡艦隊　／　出師檄文</div>
+ <textarea maxlength="140" aria-label="文告或租借內容"></textarea>
+ <div class="edictName">大典第四幕將分段宣讀，可貼上最多 1,600 字的詔令。</div>
+ <div class="localNote">僅儲存在此瀏覽器。清空後儲存可恢復預設內容。</div>
+ <button id="cancel">取消</button><button id="save">儲存</button>
+</dialog>
+<dialog id="screen"><video controls playsinline></video><button id="closeVideo">關閉 ✕</button></dialog>
+<dialog id="rite" aria-label="古堡出師大典">
+ <div id="stage"></div><canvas id="parade"></canvas><div class="scrim"></div>
+ <div class="riteTop">
+  <button id="quitRite">‹ 返回</button><b>古堡出師大典</b>
+  <button id="voice">朗讀</button><button id="effects">音效</button><button id="expand" aria-label="全螢幕"></button>
+ </div>
+ <div class="verse" aria-live="polite">
+  <div class="seal">古堡<br>詔令</div>
+  <div id="chapter"></div><h2 id="caption"></h2>
+  <div id="verseText"></div>
+ </div>
+ <div class="riteBottom">
+  <div id="chapters"></div>
+  <div class="deck"><button id="goBack">‹ 上一幕</button><button id="playRite">暫停</button><button id="goNext">下一幕 ›</button></div>
+ </div>
+</dialog>
+<script src="march.js"></script><script src="app.js"></script><script src="ceremony.js"></script></body></html>

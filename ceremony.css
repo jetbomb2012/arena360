@@ -1,0 +1,107 @@
+#startRite{width:auto;border:1px solid #e6b56b9e;border-radius:7px;padding:0 15px;gap:8px;background:linear-gradient(#922f20,#5e1812);color:#ffe0a6;font-weight:600;letter-spacing:.08em;box-shadow:0 4px 20px #24050044}
+#startRite svg{width:18px}
+.inside #startRite{display:none}
+@media(max-width:1160px) and (min-width:801px){nav{gap:1.5vw}nav button{font-size:14px}#logo{font-size:19px}#logo svg{width:36px}.tools{gap:8px}#startRite{padding:0 9px;font-size:14px}}
+@media(max-width:520px){#logo{font-size:17px;gap:4px;letter-spacing:1px}#logo b{font-size:15px}#logo svg{width:29px}.tools{gap:5px}#startRite{font-size:13px;padding:0 8px;gap:4px}#startRite svg{display:none}}
+@media(max-width:362px){#logo svg{display:none}.tools button{width:26px}}
+body:has(#rite[open]){overflow:hidden}
+#rite{--edge:clamp(15px,4vw,100px);padding:0;border:none;max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0;background:#0a0605;color:#fff0ce;overflow:hidden;isolation:isolate}
+#rite::backdrop{background:black}
+#rite button{padding:8px 12px;min-height:40px;height:auto;letter-spacing:.05em;border:0;background:none;backdrop-filter:none;color:#fff4dc;font:500 clamp(14px,1.1vw,23px) Arial,"Microsoft JhengHei",sans-serif}
+#rite button:hover,#rite button:focus-visible{color:#ffe197;background:#ffd88124}
+#rite button:disabled{opacity:.45;cursor:default}
+#stage,#stage img,#parade,.scrim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#stage img{object-position:50% 35%;transition:opacity .8s}
+#parade{mix-blend-mode:normal}
+.scrim{background:linear-gradient(#080402c9,transparent 23%,transparent 43%,#0f0504a8 66%,#070404f7 94%),radial-gradient(ellipse at center,#0000 40%,#17040296 110%)}
+.riteTop,.riteBottom{position:absolute;left:var(--edge);right:var(--edge);z-index:2}
+.riteTop,.deck,#chapters{display:flex;align-items:center;gap:14px}
+.riteTop{top:clamp(12px,3.5vh,54px)}
+.riteTop b{font:600 clamp(18px,1.6vw,32px) "PMingLiU",serif;letter-spacing:.23em;margin-right:auto}
+#rite #quitRite{border:1px solid #f2d9a96b}
+#expand svg{fill:none;stroke:currentColor;stroke-width:1.6;width:21px}
+.verse{position:absolute;bottom:25%;left:5%;right:5%;text-align:center;text-shadow:0 2px 12px #1a0503,0 0 35px #000}
+#chapter{color:#ffde95;font-size:clamp(15px,1.2vw,26px);letter-spacing:.28em}
+#caption{font:bold clamp(44px,min(5.4vw,8vh),128px)/1.3 "DFKai-SB","BiauKai","PMingLiU",serif;letter-spacing:.18em;margin:1.5vh 0;border:0;padding:0 0 0 .18em;color:#ffe7ad}
+#verseText{font:500 clamp(21px,2vw,54px)/1.6 "PMingLiU","Songti TC",serif;letter-spacing:.1em;overflow-wrap:anywhere;max-width:90vw;min-height:1.6em;white-space:pre-line}
+.seal{display:none}
+#rite.edict .verse{background:linear-gradient(105deg,#370c07f2,#771e0de8 62%,#320905f7);border:4px double #ebbf75;outline:1px solid #c38b45;outline-offset:6px;box-shadow:0 10px 60px #130200a1,inset 0 0 45px #220300;left:8%;right:auto;bottom:30%;width:min(45%,800px);padding:4vh 3vw;text-shadow:0 2px 6px #210603}
+#rite.edict #verseText{font-size:clamp(19px,1.7vw,44px)}
+.edict .seal{display:block;position:absolute;right:5%;top:8%;border:3px double #ffcf85;transform:rotate(7deg);font:bold clamp(14px,1.3vw,29px)/1.05 "DFKai-SB",serif;padding:4px;color:#ffcf85}
+.edict #caption{font-size:clamp(32px,4vw,90px)}
+.riteBottom{bottom:clamp(12px,3.5vh,54px)}
+#chapters{gap:1vw}
+#chapters button{position:relative;flex:1;padding:17px 0;color:#e5d6c0}
+#chapters button::before,#chapters button::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:#fff3}
+#chapters button::after{background:#ffce79;transform-origin:left;transform:scaleX(var(--progress,0))}
+#chapters button[aria-current=true]{color:#ffd98d;font-weight:700}
+.deck{justify-content:center;margin-top:1vh}
+#rite #playRite{background:linear-gradient(105deg,#e3ac5b,#ffe0a4);color:#291505;font-weight:bold;min-width:120px}
+@media(max-width:760px){
+.riteTop{gap:3px}.riteTop b{font-size:15px;letter-spacing:.03em}#rite button{font-size:13px;padding:6px}#chapters button{font-size:13px;letter-spacing:0}#expand svg{width:17px}
+#rite.edict .verse{width:86%;left:7%;bottom:28%;padding:4vh 6vw}
+#verseText{font-size:19px}.deck{gap:5px}.verse{bottom:26%}
+#stage img{object-position:45% center}
+}
+@media(max-height:550px){
+.riteTop{top:4px}.riteBottom{bottom:3px}#chapters button{padding:3px 0;min-height:28px}#caption,.edict #caption{font-size:7vh;margin:2px 0}#verseText,#rite.edict #verseText{font-size:4.4vh}.verse{bottom:28%}#rite.edict .verse{padding:2vh 2vw}#chapter{font-size:12px}.deck{margin-top:0}#rite .deck button{min-height:30px;padding:4px 10px}
+}
+@media(max-width:380px){.riteTop b{display:none}#rite #quitRite{margin-right:auto}}
+@media(prefers-reduced-motion:reduce){#stage img{transition:none}}
+#editor .edictName{display:none}
+#editor.scroll{background:linear-gradient(100deg,#eed19b,#fff0c4 35%,#f2d79d);color:#471c0a;box-shadow:0 0 0 5px #651707,0 0 0 7px #e9b367,0 15px 80px #000b;max-width:91vw;border:5px double #8c3c16;padding:clamp(20px,3vw,52px)}
+#editor.scroll h2{font:700 clamp(32px,4vw,56px) "DFKai-SB","PMingLiU",serif;letter-spacing:.25em;border:0;padding:0;text-align:center;color:#7a1b0d}
+#editor.scroll .edictName{display:block;text-align:center;font-size:15px;letter-spacing:.08em;margin-top:8px}
+#editor.scroll textarea{font:22px/1.9 "DFKai-SB","PMingLiU",serif;color:#311506;background:#fff6dc55;width:min(67vw,720px);height:min(35dvh,380px);border:1px solid #ad783d;resize:vertical}
+#editor.scroll button{background:#511509;color:#fff0cf;margin-right:10px}
+#editor.scroll #save{background:#962717}
+.localNote{opacity:.85;font-size:14px;margin:14px 0}
+
+/* The Castle Aegis standard and the motto use the colours of the command page. */
+#flagInfo{width:auto;font:500 15px "Microsoft JhengHei",sans-serif;padding:0 16px;color:#f1d17b;border-radius:7px;border-color:#b58a36;background:#21130e}
+#flagInfo:hover{background:#3a2415}
+#standardInfo[open]{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:radial-gradient(ellipse at left,#59391b,#150e0b 60%,#0a0807);color:#f2f0e9;padding:0;width:min(1050px,92vw);max-height:92dvh;overflow:auto;border:1px solid #b58a36}
+#standardInfo img{width:100%;max-height:84dvh;object-fit:contain;display:block}
+.standardCopy{padding:clamp(24px,3vw,60px);text-align:center}
+.standardCopy h2{font-size:clamp(32px,3.5vw,64px);border:0;padding:0;margin:20px 0 28px}
+.signature{font-size:14px;color:#c9a45b;letter-spacing:.14em}
+.creed{border:2px solid #b58a36;background:#21130e;padding:20px 10px;margin:0 0 24px}
+.creed b{color:#d7b15d;font-size:16px;letter-spacing:.18em}
+#creedText{white-space:pre-line;color:#f1d17b;line-height:1.9;font-size:clamp(18px,2.05vw,29px);letter-spacing:.08em;margin-top:10px;font-family:"PMingLiU",serif}
+.standardCopy a{color:#e0c489;font-size:15px;text-underline-offset:5px}
+#raiseNow{margin:12px;background:#e7bc67;color:#241509;font-weight:700;border:none}
+#closeInfo{position:absolute;right:10px;top:10px;width:40px;height:40px;padding:0;border-radius:50%;font-size:26px;background:#100a06cc}
+#back img.bannerPhoto{object-fit:contain;object-position:89% 50%;height:66svh;top:4svh;background:radial-gradient(ellipse at 75% 60%,#47372b,#0b0908 64%);animation:appear .75s}
+#ring img.bannerPhoto{object-fit:contain;background:#100d0b}
+#rail button.flagTile{background-position:center 42%}
+.flagView #copy{font:clamp(19px,1.7vw,30px)/1.8 "PMingLiU",serif;letter-spacing:.12em;color:#f1d17b}
+#rite.edict .verse,#editor.scroll{background:linear-gradient(125deg,#291810f7,#140e09f7);border:4px double #b58a36;color:#f2f0e9;outline-color:#d7b15d;box-shadow:0 10px 50px #080501a8,inset 0 0 60px #130905}
+#editor.scroll h2,#editor.scroll .edictName{color:#f1d17b}
+#editor.scroll textarea{background:#21130e;color:#f2f0e9;border-color:#b58a36}
+#editor.scroll button{background:#21130e;border-color:#b58a36}
+#editor.scroll #save{background:#edc66b;color:#20130b}
+#rite.raising .verse,#rite.complete .verse{width:44%;left:4%;right:auto;bottom:38%}
+#rite.raising #verseText,#rite.complete #verseText{color:#f1d17b;letter-spacing:.1em;line-height:1.9}
+#rite.complete #stage{background:radial-gradient(ellipse at right,#422d1a,#0f0a08 70%)}
+#rite.complete #stage img{width:48%;left:48%;height:66%;top:12%;object-fit:contain;object-position:center}
+#rite.complete .scrim{background:linear-gradient(#09060299,transparent 14%,transparent 74%,#0b0705 96%)}
+@media(max-width:760px){
+ #standardInfo[open]{grid-template-columns:100%;max-height:94dvh}
+ #standardInfo img{height:39dvh}
+ .standardCopy{padding:14px 16px}
+ .standardCopy h2{margin:12px 0}
+ .creed{margin-bottom:8px;padding:10px}
+ #flagInfo{font-size:13px;padding:0 9px}
+ .row:has(#flagInfo:not([hidden])){gap:6px}
+ .row:has(#flagInfo:not([hidden])) h2{font-size:16px;padding-left:7px;letter-spacing:1px}
+ #back img.bannerPhoto{height:46svh;top:9svh;object-position:50% center}
+ #rite.raising .verse,#rite.complete .verse{width:94%;left:3%;bottom:22%}
+ #rite.complete #stage img{height:39%;top:10%;width:96%;left:2%}
+ #rite.complete #caption,#rite.raising #caption{font-size:clamp(25px,5vh,40px);margin:5px 0}
+ #rite.complete #verseText{font-size:17px;line-height:1.6}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #rite.raising .verse,#rite.complete .verse{width:44%;left:4%;bottom:33%}
+ #rite.complete #stage img{height:60%;left:50%;width:47%;top:14%}
+ #rite.complete #verseText{line-height:1.45}
+}

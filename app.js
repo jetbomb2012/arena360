@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), by=id=>document.getElementById(id)
-const motto='永生不朽　替天行道\n匡復大德　代天巡狩'
+const motto='永生不朽　替天行道\n匡復大漢　代天巡狩'
 const data=[
 ['羅馬競技場','THE COLOSSEUM','萬人齊聲吶喊，角鬥士踏入金色暮光。'],
 ['世足決賽','WORLD CUP FINAL','金雨落下，世界冠軍捧起夢想。'],
